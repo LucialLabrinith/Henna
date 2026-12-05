@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-henna-maroon: #5C1D16;
+  --color-henna-maroon-deep: #43130E;
+  --color-henna-ivory: #FDF8F2;
+  --color-henna-silk: #F6ECE0;
+  --color-henna-ink: #241410;
+  --color-henna-muted: #654E47;
+  --color-henna-gold: #C89B3C;
+  --color-henna-gold-deep: #966F20;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FDF8F2;
+    color: #241410;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Balanced headline wrapping to prevent orphan trailing words */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom subtle range slider & focus-visible rings */
+:focus-visible {
+  outline: 2px solid #C89B3C;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
