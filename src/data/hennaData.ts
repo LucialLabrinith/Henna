@@ -1,3 +1,14 @@
+import bridalFullArmMandalaImg from '../assets/images/bridal_full_arm_mandala_1796325548515.jpg';
+import signatureLotusVinePalmImg from '../assets/images/signature_lotus_vine_palm_1796325549574.jpg';
+import engagementWristElbowImg from '../assets/images/engagement_wrist_elbow_1796325551955.jpg';
+import shivaParvatiWeddingMotifImg from '../assets/images/shiva_parvati_wedding_motif_1796325551769.jpg';
+import modernRoseLeafFestiveImg from '../assets/images/modern_rose_leaf_festive_1796325551663.jpg';
+import minimalistBackhandAccentImg from '../assets/images/minimalist_backhand_accent_1796325557486.jpg';
+import bridalFrontPalmsPairImg from '../assets/images/bridal_front_palms_pair_1796362596604.jpg';
+import lotusBackHandsPairImg from '../assets/images/lotus_back_hands_pair_1796362598278.jpg';
+import engagementFrontPalmsPairImg from '../assets/images/engagement_front_palms_pair_1796362600177.jpg';
+import minimalistFrontPalmsPairImg from '../assets/images/minimalist_front_palms_pair_1796362599345.jpg';
+
 export type DesignCategory =
   | 'All Designs'
   | 'Bridal Full-Arm'
@@ -36,7 +47,7 @@ export const PORTFOLIO_DESIGNS: HennaDesign[] = [
     id: 'royal-bridal-mandala',
     title: 'Royal Bridal Full-Arm Mandala & Jaali Work',
     category: 'Bridal Full-Arm',
-    image: '/src/assets/images/bridal_full_arm_mandala_1796325548515.jpg',
+    image: bridalFullArmMandalaImg,
     duration: '4.5 – 6 hrs',
     coverage: 'Full Arm & Palms',
     stainDepth: 'Deep Cherry Mahogany',
@@ -51,7 +62,7 @@ export const PORTFOLIO_DESIGNS: HennaDesign[] = [
     title: 'Signature Blooming Lotus & Vine Palm Design',
     category: 'Lotus & Floral',
     secondaryCategories: ['Engagement & Festive'],
-    image: '/src/assets/images/signature_lotus_vine_palm_1796325549574.jpg',
+    image: signatureLotusVinePalmImg,
     duration: '1.5 – 2 hrs',
     coverage: 'Symmetrical Open Palms',
     stainDepth: 'Rich Espresso Mahogany',
@@ -66,7 +77,7 @@ export const PORTFOLIO_DESIGNS: HennaDesign[] = [
     title: 'Engagement Ceremony Wrist-to-Elbow Intricate Motif',
     category: 'Engagement & Festive',
     secondaryCategories: ['Lotus & Floral'],
-    image: '/src/assets/images/engagement_wrist_elbow_1796325551955.jpg',
+    image: engagementWristElbowImg,
     duration: '2.5 – 3 hrs',
     coverage: 'Wrist to Mid-Forearm',
     stainDepth: 'Warm Mahogany Stain',
@@ -79,7 +90,7 @@ export const PORTFOLIO_DESIGNS: HennaDesign[] = [
     id: 'shiva-parvati-portrait',
     title: 'Sacred Shiva-Parvati & Traditional Wedding Portrait Motif',
     category: 'Bridal Full-Arm',
-    image: '/src/assets/images/shiva_parvati_wedding_motif_1796325551769.jpg',
+    image: shivaParvatiWeddingMotifImg,
     duration: '5 – 6.5 hrs',
     coverage: 'Full Bridal Palms & Wrists',
     stainDepth: 'Deepest Bridal Maroon',
@@ -93,7 +104,7 @@ export const PORTFOLIO_DESIGNS: HennaDesign[] = [
     title: 'Modern Rose & Leaf Trail Festive Design',
     category: 'Lotus & Floral',
     secondaryCategories: ['Engagement & Festive'],
-    image: '/src/assets/images/modern_rose_leaf_festive_1796325551663.jpg',
+    image: modernRoseLeafFestiveImg,
     duration: '45 – 60 mins',
     coverage: 'Back Hand & Wrist Flow',
     stainDepth: 'Velvet Burgundy Stain',
@@ -107,7 +118,7 @@ export const PORTFOLIO_DESIGNS: HennaDesign[] = [
     title: 'Minimalist Back-Hand & Finger Tip Bridal Accent',
     category: 'Minimalist Palm',
     secondaryCategories: ['Engagement & Festive'],
-    image: '/src/assets/images/minimalist_backhand_accent_1796325557486.jpg',
+    image: minimalistBackhandAccentImg,
     duration: '30 – 45 mins',
     coverage: 'Back Hand & Finger Tips',
     stainDepth: 'Crisp Dark Mahogany',
@@ -131,32 +142,32 @@ export const HERO_HAND_STYLES: HeroHandStyle[] = [
   {
     id: 'bridal-full-arm',
     label: 'Bridal Full-Arm',
-    frontImage: '/src/assets/images/bridal_front_palms_pair_1796362596604.jpg',
-    backImage: '/src/assets/images/bridal_full_arm_mandala_1796325548515.jpg',
+    frontImage: bridalFrontPalmsPairImg,
+    backImage: bridalFullArmMandalaImg,
     frontCaption: 'Front Palms · Royal Mandala & Fine Jaali',
     backCaption: 'Back Hands · Full-Arm Bridal Mandala',
   },
   {
     id: 'lotus-floral',
     label: 'Lotus & Floral',
-    frontImage: '/src/assets/images/signature_lotus_vine_palm_1796325549574.jpg',
-    backImage: '/src/assets/images/lotus_back_hands_pair_1796362598278.jpg',
+    frontImage: signatureLotusVinePalmImg,
+    backImage: lotusBackHandsPairImg,
     frontCaption: 'Front Palms · Symmetrical Blooming Lotus',
     backCaption: 'Back Hands · Botanical Lotus & Vine Trail',
   },
   {
     id: 'engagement',
     label: 'Engagement',
-    frontImage: '/src/assets/images/engagement_front_palms_pair_1796362600177.jpg',
-    backImage: '/src/assets/images/engagement_wrist_elbow_1796325551955.jpg',
+    frontImage: engagementFrontPalmsPairImg,
+    backImage: engagementWristElbowImg,
     frontCaption: 'Front Palms · Scalloped Cuffs & Floral Medallions',
     backCaption: 'Back Hands · Wrist-to-Elbow Dome Arches',
   },
   {
     id: 'minimalist',
     label: 'Minimalist',
-    frontImage: '/src/assets/images/minimalist_front_palms_pair_1796362599345.jpg',
-    backImage: '/src/assets/images/minimalist_backhand_accent_1796325557486.jpg',
+    frontImage: minimalistFrontPalmsPairImg,
+    backImage: minimalistBackhandAccentImg,
     frontCaption: 'Front Palms · Dainty Lotus & Beaded Chains',
     backCaption: 'Back Hands · Airy Mandala & Dark Finger Caps',
   },
@@ -166,13 +177,13 @@ export const STAIN_PRESETS = [
   {
     id: 'lotus-palm',
     label: 'Blooming Lotus Palm',
-    image: '/src/assets/images/signature_lotus_vine_palm_1796325549574.jpg',
+    image: signatureLotusVinePalmImg,
     caption: 'Symmetrical palm lotus — thickest skin yields the deepest 48-hour mahogany tone.',
   },
   {
     id: 'bridal-arm',
     label: 'Royal Full-Arm Mandala',
-    image: '/src/assets/images/bridal_full_arm_mandala_1796325548515.jpg',
+    image: bridalFullArmMandalaImg,
     caption: 'Full-arm mandala & jaali — fine paste lines cure into rich cherry-maroon clarity.',
   },
 ];

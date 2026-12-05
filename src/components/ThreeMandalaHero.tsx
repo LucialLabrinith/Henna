@@ -231,16 +231,20 @@ export const ThreeMandalaHero: React.FC = () => {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    // Balanced studio lighting rig
-    const hemiLight = new THREE.HemisphereLight(0xfff8ec, 0x4b1e18, 0.9);
+    // Symmetric front & back studio lighting rig so BOTH Front Palms and Back Hands shine evenly
+    const hemiLight = new THREE.HemisphereLight(0xfff9ee, 0x4b1e18, 1.05);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.8);
-    keyLight.position.set(4, 5, 6);
+    const keyLight = new THREE.DirectionalLight(0xfff4df, 1.6);
+    keyLight.position.set(3.5, 4.5, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc89b3c, 1.35);
-    rimLight.position.set(-4.5, 1, -5);
+    const backKeyLight = new THREE.DirectionalLight(0xfff4df, 1.5);
+    backKeyLight.position.set(-3.5, 4.5, -6);
+    scene.add(backKeyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xc89b3c, 1.15);
+    rimLight.position.set(-4.5, 0.5, 3);
     scene.add(rimLight);
 
     // Track resources for clean unmount disposal
@@ -265,21 +269,112 @@ export const ThreeMandalaHero: React.FC = () => {
     });
     materials.push(antiqueGoldMat, deepMahoganyMat);
 
-    // Preload all real Front Palms & Back Hands photographic textures
-    const textureLoader = new THREE.TextureLoader();
+    // Deployment-safe CanvasTexture loader (sends same-origin credentials, zero CORS blanking, true 3:4 object-cover framing)
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
-    const textureCache = new Map<string, THREE.Texture>();
+    const textureCache = new Map<string, THREE.CanvasTexture>();
+    let disposed = false;
 
-    const loadPhotoTexture = (url: string): THREE.Texture => {
+    const paintImageToCanvas = (
+      canvas: HTMLCanvasElement,
+      source: CanvasImageSource,
+      srcW: number,
+      srcH: number,
+    ) => {
+      const ctx = canvas.getContext('2d');
+      if (!ctx || srcW <= 0 || srcH <= 0) return;
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const srcAspect = srcW / srcH;
+      const dstAspect = cw / ch;
+
+      let sx = 0;
+      let sy = 0;
+      let sw = srcW;
+      let sh = srcH;
+      if (srcAspect > dstAspect) {
+        sw = srcH * dstAspect;
+        sx = (srcW - sw) / 2;
+      } else {
+        sh = srcW / dstAspect;
+        sy = (srcH - sh) / 2;
+      }
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(source, sx, sy, sw, sh, 0, 0, cw, ch);
+    };
+
+    const loadPhotoTexture = (url: string): THREE.CanvasTexture => {
       const existing = textureCache.get(url);
       if (existing) return existing;
-      const tex = textureLoader.load(url);
+
+      // Offscreen 3:4 portrait canvas pre-filled with warm champagne silk while bytes decode
+      const canvas = document.createElement('canvas');
+      canvas.width = 768;
+      canvas.height = 1024;
+      const initCtx = canvas.getContext('2d');
+      if (initCtx) {
+        const grad = initCtx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#F6ECE0');
+        grad.addColorStop(1, '#E9DAC6');
+        initCtx.fillStyle = grad;
+        initCtx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = maxAnisotropy;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
       textureCache.set(url, tex);
       textures.push(tex);
+
+      const loadViaImageElement = (imgSrc: string, revokeAfter?: string) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          if (!disposed) {
+            paintImageToCanvas(
+              canvas,
+              img,
+              img.naturalWidth || img.width,
+              img.naturalHeight || img.height,
+            );
+            tex.needsUpdate = true;
+          }
+          if (revokeAfter) URL.revokeObjectURL(revokeAfter);
+        };
+        img.onerror = () => {
+          if (revokeAfter) URL.revokeObjectURL(revokeAfter);
+        };
+        img.src = imgSrc;
+      };
+
+      // Fetch with same-origin credentials first so authenticated Cloud Run / Shared App deployments never fail CORS
+      fetch(url, { credentials: 'same-origin' })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.blob();
+        })
+        .then((blob) => {
+          if (disposed) return;
+          if (typeof createImageBitmap === 'function') {
+            return createImageBitmap(blob).then((bitmap) => {
+              if (!disposed) {
+                paintImageToCanvas(canvas, bitmap, bitmap.width, bitmap.height);
+                tex.needsUpdate = true;
+              }
+              bitmap.close();
+            });
+          }
+          const objUrl = URL.createObjectURL(blob);
+          loadViaImageElement(objUrl, objUrl);
+        })
+        .catch(() => {
+          if (!disposed) {
+            loadViaImageElement(url);
+          }
+        });
+
       return tex;
     };
 
@@ -319,11 +414,11 @@ export const ThreeMandalaHero: React.FC = () => {
     const trimGeo = new THREE.ShapeGeometry(innerTrimShape, 24);
     geometries.push(trimGeo);
     const frontTrim = new THREE.Mesh(trimGeo, deepMahoganyMat);
-    frontTrim.position.z = 0.086;
+    frontTrim.position.z = 0.088;
     plaqueGroup.add(frontTrim);
 
     const backTrim = new THREE.Mesh(trimGeo, deepMahoganyMat);
-    backTrim.position.z = -0.086;
+    backTrim.position.z = -0.088;
     backTrim.rotation.y = Math.PI;
     plaqueGroup.add(backTrim);
 
@@ -339,24 +434,30 @@ export const ThreeMandalaHero: React.FC = () => {
 
     const frontPhotoMat = new THREE.MeshStandardMaterial({
       map: loadPhotoTexture(initialStyle.frontImage),
-      roughness: 0.42,
-      metalness: 0.02,
-      envMapIntensity: 0.35,
+      roughness: 0.48,
+      metalness: 0.0,
+      envMapIntensity: 0.25,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
     });
     const backPhotoMat = new THREE.MeshStandardMaterial({
       map: loadPhotoTexture(initialStyle.backImage),
-      roughness: 0.42,
-      metalness: 0.02,
-      envMapIntensity: 0.35,
+      roughness: 0.48,
+      metalness: 0.0,
+      envMapIntensity: 0.25,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
     });
     materials.push(frontPhotoMat, backPhotoMat);
 
     const frontPhotoMesh = new THREE.Mesh(photoGeo, frontPhotoMat);
-    frontPhotoMesh.position.z = 0.091;
+    frontPhotoMesh.position.z = 0.094;
     plaqueGroup.add(frontPhotoMesh);
 
     const backPhotoMesh = new THREE.Mesh(photoGeo, backPhotoMat);
-    backPhotoMesh.position.z = -0.091;
+    backPhotoMesh.position.z = -0.094;
     backPhotoMesh.rotation.y = Math.PI;
     plaqueGroup.add(backPhotoMesh);
 
@@ -493,7 +594,6 @@ export const ThreeMandalaHero: React.FC = () => {
     resizeObserver.observe(container);
 
     let frameId = 0;
-    let disposed = false;
 
     function afterDraw(cb: () => void) {
       const gl = renderer.getContext() as WebGL2RenderingContext;
